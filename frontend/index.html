@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruhul Style - Notes App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #111111;
+            --text-muted: #666666;
+            --card-light: #f8f9fa;
+            --card-dark: #0a0a0a;
+            --border-color: #eaeaea;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 100px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        /* --- Hero / Input Section --- */
+        .editor-section {
+            text-align: center;
+            padding: 60px 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .editor-section h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .editor-section p {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            background-color: var(--card-light);
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--text-main);
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .btn-black {
+            background: var(--text-main);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-black:hover {
+            background: #333;
+        }
+
+        /* --- Notes Grid Section --- */
+        .notes-container {
+            margin-top: 40px;
+            padding-top: 60px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .notes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .notes-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card:nth-child(odd) {
+            background-color: var(--card-dark);
+            color: white;
+        }
+
+        .card:nth-child(even) {
+            background-color: var(--card-light);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-bottom: 24px;
+            flex-grow: 1;
+            white-space: pre-wrap;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        /* Styling tombol edit/hapus berdasarkan warna card */
+        .card:nth-child(odd) .btn-edit { background: #333; color: white; }
+        .card:nth-child(odd) .btn-edit:hover { background: #555; }
+        .card:nth-child(odd) .btn-delete { background: transparent; border: 1px solid #555; color: #ccc; }
+        .card:nth-child(odd) .btn-delete:hover { border-color: white; color: white; }
+
+        .card:nth-child(even) .btn-edit { background: #e0e0e0; color: var(--text-main); }
+        .card:nth-child(even) .btn-edit:hover { background: #ccc; }
+        .card:nth-child(even) .btn-delete { background: transparent; border: 1px solid #ccc; color: var(--text-muted); }
+        .card:nth-child(even) .btn-delete:hover { border-color: var(--text-main); color: var(--text-main); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .editor-section h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <span style="font-size: 1.5rem;">&#10300;</span> Ruhul Notes
+            </div>
+            <div style="font-size: 0.9rem; color: var(--text-muted); font-weight: 500;">
+                Fullstack VM Tugas 2 TCC
+            </div>
+        </nav>
+
+        <section class="editor-section">
+            <h1>Create a Note</h1>
+            <p>Deploy your thoughts into the decentralized architecture.</p>
+            
+            <div class="form-group">
+                <input type="hidden" id="noteId">
+                <input type="text" id="judul" placeholder="Note Title" required>
+                <textarea id="isi" placeholder="Write your context here..." rows="5" required></textarea>
+                <button class="btn-black" onclick="saveNote()">
+                    Save Note
+                </button>
+            </div>
+        </section>
+
+        <section class="notes-container">
+            <div class="notes-header">
+                <h2>Your Notes</h2>
+            </div>
+            
+            <div class="grid-container" id="notesList">
+                </div>
+        </section>
+    </div>
+
+    <script>
+        // UBAH URL INI KE IP VM JIKA DEPLOY KE VM NANTI
+        const API_URL = 'http://34.123.48.212:3000'; 
+
+        async function fetchNotes() {
+            try {
+                const res = await fetch(API_URL);
+                const notes = await res.json();
+                const list = document.getElementById('notesList');
+                list.innerHTML = '';
+                
+                if(notes.length === 0) {
+                    list.innerHTML = `<p style="color: var(--text-muted);">No notes deployed yet.</p>`;
+                    return;
+                }
+
+                notes.forEach(note => {
+                    list.innerHTML += `
+                        <div class="card">
+                            <h3>${note.judul}</h3>
+                            <p>${note.isi}</p>
+                            <div class="card-actions">
+                                <button class="btn-small btn-edit" onclick="editNote(${note.id}, '${note.judul.replace(/'/g, "\\'")}', '${note.isi.replace(/'/g, "\\'")}')">Edit</button>
+                                <button class="btn-small btn-delete" onclick="deleteNote(${note.id})">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (error) {
+                console.error("Gagal mengambil data:", error);
+            }
+        }
+
+        async function saveNote() {
+            const id = document.getElementById('noteId').value;
+            const judul = document.getElementById('judul').value;
+            const isi = document.getElementById('isi').value;
+            
+            if(!judul || !isi) return alert("Judul dan isi tidak boleh kosong!");
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `${API_URL}/${id}` : API_URL;
+
+            try {
+                await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ judul, isi })
+                });
+                
+                // Reset form
+                document.getElementById('noteId').value = '';
+                document.getElementById('judul').value = '';
+                document.getElementById('isi').value = '';
+                
+                // Refresh data
+                fetchNotes();
+            } catch (error) {
+                console.error("Gagal menyimpan data:", error);
+            }
+        }
+
+        function editNote(id, judul, isi) {
+            document.getElementById('noteId').value = id;
+            document.getElementById('judul').value = judul;
+            document.getElementById('isi').value = isi;
+            
+            // Scroll ke atas agar user fokus ke form
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function deleteNote(id) {
+            if(confirm('Are you sure you want to delete this node?')) {
+                try {
+                    await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+                    fetchNotes();
+                } catch (error) {
+                    console.error("Gagal menghapus data:", error);
+                }
+            }
+        }
+
+        // Panggil saat halaman pertama kali dimuat
+        fetchNotes();
+    </script>
+</body>
+</html>
